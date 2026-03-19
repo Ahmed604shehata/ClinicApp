@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="code.js">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+    <title>Admin Dashboard</title>
+    
+</head>
+<body>
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Medical Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+</head>
+<body>
+
+<!-- ======= NAVBAR ======= -->
+<header class="navbar">
+  <a class="navbar-logo" href="#">
+    <div class="logo-icon"><i class="fa-solid fa-stethoscope"></i></div>
+    <div class="logo-text">MediCare<small>Health Portal</small></div>
+  </a>
+
+  <button class="toggle-btn" id="toggleBtn" onclick="toggleSidebar()" title="Toggle Sidebar">
+    <i class="fa-solid fa-bars"></i>
+  </button>
+
+  <div class="nav-divider"></div>
+
+  <div class="search-box">
+    <i class="fa-solid fa-magnifying-glass" style="color:var(--gray-text); font-size:12px;"></i>
+    <input type="text" placeholder="Search patients, doctors..."/>
+    <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+  </div>
+
+  <div class="navbar-right">
+    <button class="icon-btn" title="Messages">
+      <i class="fa-regular fa-comment-dots"></i>
+      <span class="notif-dot"></span>
+    </button>
+
+    <button class="icon-btn" id="notifBtn" title="Notifications" onclick="toggleNotif(event)">
+      <i class="fa-regular fa-bell"></i>
+      <span class="notif-count">3</span>
+    </button>
+
+    <div class="nav-divider"></div>
+
+    <div class="user-chip">
+      <div class="user-avatar">DR</div>
+      <div class="user-info">
+        <div class="name">Dr. Rania</div>
+        <div class="role">Admin</div>
+      </div>
+      <i class="fa-solid fa-chevron-down" style="font-size:9px; color:var(--gray-text); margin-left:2px;"></i>
+    </div>
+  </div>
+</header>
+
+<!-- Notification Panel -->
+<div class="notif-panel" id="notifPanel">
+  <div class="notif-panel-header">
+    <h4>Notifications</h4>
+    <span class="mark-all">Mark all read</span>
+  </div>
+  <div class="notif-list">
+    <div class="notif-row unread">
+      <div class="notif-icon" style="background:var(--blue-pale); color:var(--blue);"><i class="fa-solid fa-user-plus"></i></div>
+      <div class="notif-text">
+        <strong>New patient registered</strong>
+        <span>Ahmed Sami joined the system</span>
+        <small>2 mins ago</small>
+      </div>
+    </div>
+    <div class="notif-row unread">
+      <div class="notif-icon" style="background:#e7f9ed; color:var(--success);"><i class="fa-solid fa-calendar-check"></i></div>
+      <div class="notif-text">
+        <strong>Appointment confirmed</strong>
+        <span>Dr. Hassan · 3:00 PM today</span>
+        <small>18 mins ago</small>
+      </div>
+    </div>
+    <div class="notif-row unread">
+      <div class="notif-icon" style="background:#fdecea; color:var(--danger);"><i class="fa-solid fa-triangle-exclamation"></i></div>
+      <div class="notif-text">
+        <strong>Critical alert</strong>
+        <span>Patient #A482 needs attention</span>
+        <small>1 hour ago</small>
+      </div>
+    </div>
+    <div class="notif-row">
+      <div class="notif-icon" style="background:#e0f7ff; color:var(--accent);"><i class="fa-solid fa-file-medical"></i></div>
+      <div class="notif-text">
+        <strong>Report ready</strong>
+        <span>Monthly report is available</span>
+        <small>Yesterday</small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Overlay -->
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+<!-- ======= LAYOUT (below navbar) ======= -->
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+
+    <!-- Search — visible only on mobile/responsive -->
+    <div class="sidebar-search">
+      <div class="sidebar-search-inner">
+        <i class="fa-solid fa-magnifying-glass" style="color:rgba(255,255,255,0.45); font-size:12px;"></i>
+        <input type="text" placeholder="Search patients, doctors..."/>
+        <button class="sidebar-search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+
+      <div class="nav-label">Main Menu</div>
+
+      <div class="nav-item">
+        <button class="nav-btn active open" onclick="toggleMenu(this, 'menu-dashboard')">
+          <span class="n-icon"><i class="fa-solid fa-chart-pie"></i></span>
+          Dashboard
+          <i class="fa-solid fa-chevron-right n-arrow"></i>
+        </button>
+        <div class="sub-menu open" id="menu-dashboard">
+          <button class="sub-opt">Overview</button>
+          <button class="sub-opt">Analytics</button>
+          <button class="sub-opt">Reports</button>
+        </div>
+      </div>
+
+      <div class="nav-item">
+        <button class="nav-btn" onclick="toggleMenu(this, 'menu-doctors')">
+          <span class="n-icon"><i class="fa-solid fa-user-doctor"></i></span>
+          Doctors
+          <i class="fa-solid fa-chevron-right n-arrow"></i>
+        </button>
+        <div class="sub-menu" id="menu-doctors">
+          <button class="sub-opt">All Doctors</button>
+          <button class="sub-opt">Add Doctor</button>
+          <button class="sub-opt">Schedules</button>
+          <button class="sub-opt">Specialties</button>
+        </div>
+      </div>
+
+      <div class="nav-item">
+        <button class="nav-btn" onclick="toggleMenu(this, 'menu-patients')">
+          <span class="n-icon"><i class="fa-solid fa-hospital-user"></i></span>
+          Patients
+          <span class="n-badge">24</span>
+        </button>
+        <div class="sub-menu" id="menu-patients">
+          <button class="sub-opt">All Patients</button>
+          <button class="sub-opt">Register Patient</button>
+          <button class="sub-opt">Medical Records</button>
+          <button class="sub-opt">Appointments</button>
+        </div>
+      </div>
+
+      <div class="nav-item">
+        <button class="nav-btn" onclick="toggleMenu(this, 'menu-favs')">
+          <span class="n-icon"><i class="fa-solid fa-heart"></i></span>
+          Favorites
+          <i class="fa-solid fa-chevron-right n-arrow"></i>
+        </button>
+        <div class="sub-menu" id="menu-favs">
+          <button class="sub-opt">Saved Patients</button>
+          <button class="sub-opt">Saved Reports</button>
+          <button class="sub-opt">Quick Access</button>
+        </div>
+      </div>
+
+      <div class="nav-label">System</div>
+
+      <div class="nav-item">
+        <button class="nav-btn" onclick="toggleMenu(this, 'menu-settings')">
+          <span class="n-icon"><i class="fa-solid fa-gear"></i></span>
+          Settings
+          <i class="fa-solid fa-chevron-right n-arrow"></i>
+        </button>
+        <div class="sub-menu" id="menu-settings">
+          <button class="sub-opt">Profile</button>
+          <button class="sub-opt">Notifications</button>
+          <button class="sub-opt">Security</button>
+        </div>
+      </div>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+      <button class="logout-btn">
+        <span class="n-icon"><i class="fa-solid fa-right-from-bracket"></i></span>
+        Logout
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN WRAP -->
+  <div class="main-wrap" id="mainWrap">
+
+    <main class="content">
+      <div class="page-header">
+        <div class="page-title">
+          Dashboard
+          <span>Monday, March 02, 2026 — Welcome back, Dr. Rania 👋</span>
+        </div>
+        <button class="btn-primary">
+          <i class="fa-solid fa-plus"></i> New Appointment
+        </button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-top">
+            <div class="stat-icon"><i class="fa-solid fa-user-doctor"></i></div>
+            <span class="stat-change up"><i class="fa-solid fa-arrow-trend-up"></i> 8%</span>
+          </div>
+          <div class="stat-value">142</div>
+          <div class="stat-label">Total Doctors</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-top">
+            <div class="stat-icon"><i class="fa-solid fa-hospital-user"></i></div>
+            <span class="stat-change up"><i class="fa-solid fa-arrow-trend-up"></i> 14%</span>
+          </div>
+          <div class="stat-value">3,870</div>
+          <div class="stat-label">Total Patients</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-top">
+            <div class="stat-icon"><i class="fa-solid fa-calendar-check"></i></div>
+            <span class="stat-change up"><i class="fa-solid fa-arrow-trend-up"></i> 5%</span>
+          </div>
+          <div class="stat-value">284</div>
+          <div class="stat-label">Appointments Today</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-top">
+            <div class="stat-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+            <span class="stat-change down"><i class="fa-solid fa-arrow-trend-down"></i> 2%</span>
+          </div>
+          <div class="stat-value">96.4%</div>
+          <div class="stat-label">Recovery Rate</div>
+        </div>
+      </div>
+
+      <div class="bottom-grid">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Recent Patients</span>
+            <a href="#" class="see-all">See All →</a>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Patient</th><th>Doctor</th><th>Date</th><th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><div class="td-user"><div class="avatar-sm">AM</div> Ahmed Mostafa</div></td>
+                <td>Dr. Hassan</td><td>Mar 02</td>
+                <td><span class="status-pill active">Active</span></td>
+              </tr>
+              <tr>
+                <td><div class="td-user"><div class="avatar-sm">LK</div> Layla Karim</div></td>
+                <td>Dr. Rania</td><td>Mar 02</td>
+                <td><span class="status-pill pending">Pending</span></td>
+              </tr>
+              <tr>
+                <td><div class="td-user"><div class="avatar-sm">SO</div> Sara Omar</div></td>
+                <td>Dr. Tarek</td><td>Mar 01</td>
+                <td><span class="status-pill active">Active</span></td>
+              </tr>
+              <tr>
+                <td><div class="td-user"><div class="avatar-sm">HF</div> Hany Fathi</div></td>
+                <td>Dr. Mona</td><td>Mar 01</td>
+                <td><span class="status-pill inactive">Inactive</span></td>
+              </tr>
+              <tr>
+                <td><div class="td-user"><div class="avatar-sm">NR</div> Nour Riad</div></td>
+                <td>Dr. Hassan</td><td>Feb 28</td>
+                <td><span class="status-pill active">Active</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Recent Activity</span>
+            <a href="#" class="see-all">See All →</a>
+          </div>
+          <div class="activity-list">
+            <div class="activity-item">
+              <div class="activity-dot blue"><i class="fa-solid fa-user-plus"></i></div>
+              <div class="activity-text">
+                <strong>New patient registered</strong>
+                <span>Ahmed Sami · Cardiology</span>
+              </div>
+              <span class="activity-time">2m ago</span>
+            </div>
+            <div class="activity-item">
+              <div class="activity-dot green"><i class="fa-solid fa-calendar-check"></i></div>
+              <div class="activity-text">
+                <strong>Appointment booked</strong>
+                <span>Layla Karim · 3:00 PM</span>
+              </div>
+              <span class="activity-time">18m ago</span>
+            </div>
+            <div class="activity-item">
+              <div class="activity-dot orange"><i class="fa-solid fa-file-medical"></i></div>
+              <div class="activity-text">
+                <strong>Report uploaded</strong>
+                <span>Blood test · Patient #842</span>
+              </div>
+              <span class="activity-time">1h ago</span>
+            </div>
+            <div class="activity-item">
+              <div class="activity-dot red"><i class="fa-solid fa-triangle-exclamation"></i></div>
+              <div class="activity-text">
+                <strong>Critical alert</strong>
+                <span>Patient #A482 · ICU</span>
+              </div>
+              <span class="activity-time">2h ago</span>
+            </div>
+            <div class="activity-item">
+              <div class="activity-dot cyan"><i class="fa-solid fa-star"></i></div>
+              <div class="activity-text">
+                <strong>Added to favorites</strong>
+                <span>Dr. Hassan · Neurology</span>
+              </div>
+              <span class="activity-time">3h ago</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- FOOTER — inside scroll flow, not fixed -->
+    <footer class="footer">
+      <div class="footer-left">
+        <div class="footer-logo-icon"><i class="fa-solid fa-stethoscope"></i></div>
+        <div class="footer-logo-text">MediCare<small>Health Portal</small></div>
+        <div class="footer-divider-v"></div>
+        <span class="footer-copy-text">&copy; 2026 All rights reserved.</span>
+      </div>
+      <div class="footer-links">
+        <a href="#"><i class="fa-solid fa-shield-halved"></i> Privacy Policy</a>
+        <a href="#"><i class="fa-solid fa-file-contract"></i> Terms of Use</a>
+        <a href="#"><i class="fa-solid fa-headset"></i> Support</a>
+        <a href="#"><i class="fa-solid fa-envelope"></i> Contact</a>
+      </div>
+      <div class="footer-version"><i class="fa-solid fa-code-branch"></i> Version 2.4.1</div>
+    </footer>
+
+  </div>
+</div>
+
+
+</body>
+</html>
+
+    <script src="code.js"></script>
+</body>
+</html>
